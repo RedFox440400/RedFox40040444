@@ -3039,6 +3039,22 @@ function micon(l) {
   return '';
 }
 $('inp').setAttribute('data-p', t('message'));
+  $('send').onclick = () => send();
+
+$('inp').addEventListener('keydown', e => {
+  if (e.key !== 'Enter') return;
+  if (sendMode() === 'enter' && !e.shiftKey) {
+    e.preventDefault();
+    send();
+  } else if (sendMode() === 'ctrl' && (e.ctrlKey || e.metaKey)) {
+    e.preventDefault();
+    send();
+  }
+});
+
+function trim() {
+  // заглушка: старый код вызывал trim() после отправки в общий чат
+}
 </script>
 </body>
 </html>
